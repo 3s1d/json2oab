@@ -5,6 +5,7 @@
  *      Author: Stefan Seifert
  */
 
+#include <cmath>
 #include <cassert>
 #include <rapidjson/document.h>
 #include <rapidjson/istreamwrapper.h>
@@ -311,7 +312,7 @@ double JsonParser::SetAirspaceLimits(OAB & tempAirspace, rapidjson::Value & airs
 	if (airspace.HasMember(jsonLimit_c))
 	{
 		int16_t returnAltitudeFeet;
-		int16_t altitudeFt = airspace[jsonLimit_c]["hfeet"].GetInt();
+		int16_t altitudeFt = std::lround(airspace[jsonLimit_c]["hfeet"].GetDouble());		//some countries send 1000.0
 		returnAltitudeFeet = altitudeFt;
 
 		std::string htype = std::string(airspace[jsonLimit_c]["htype"].GetString(), airspace[jsonLimit_c]["htype"].GetStringLength());
@@ -334,7 +335,7 @@ double JsonParser::SetAirspaceLimits(OAB & tempAirspace, rapidjson::Value & airs
 		{
 			//note: v2 only supports one altitude -> MSL
 			altref = OAB_ALTREF_MSL;
-			altitudeFt = airspace[jsonLimit_c]["hfeet2"].GetInt();		//MSL
+			altitudeFt = std::lround(airspace[jsonLimit_c]["hfeet2"].GetDouble());		//MSL
 			returnAltitudeFeet = altitudeFt;
 		}
 		else

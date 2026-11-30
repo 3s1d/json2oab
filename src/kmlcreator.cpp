@@ -195,8 +195,8 @@ kmldom::PolygonPtr KmlCreator::BuildPolygonTopBottom(std::vector<Coord> coordina
 
 void KmlCreator::AddAirspace(std::string channel, std::string countryDescription, rapidjson::Value& airspace, std::vector<Coord> coordinates, double floorAltitude, double topAltitude)
 {
-	float lowerLimitM = airspace["lowerLimit"]["hfeet"].GetInt() / 3.28084;
-	float upperLimitM = airspace["upperLimit"]["hfeet"].GetInt() / 3.28084;
+	float lowerLimitM = airspace["lowerLimit"]["hfeet"].GetDouble() / 3.28084;
+	float upperLimitM = airspace["upperLimit"]["hfeet"].GetDouble() / 3.28084;
 	std::string description = CreateDescription(airspace["airclass"].GetString(), lowerLimitM, upperLimitM);
 
 	kmldom::FolderPtr channelFolder;
